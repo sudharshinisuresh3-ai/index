@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Character Showcase</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#141e30,#243b55);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+h1{
+    margin:30px 0;
+    font-size:2.5rem;
+    letter-spacing:2px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    width:90%;
+    max-width:1200px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    transition:0.4s ease;
+    cursor:pointer;
+    transform:translateY(20px);
+    opacity:0;
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.card h2{
+    font-size:1.5rem;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:0.9rem;
+    opacity:0.8;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* Modal */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:0.3s;
+}
+
+.modal.active{
+    visibility:visible;
+    opacity:1;
+}
+
+.modal-content{
+    background:#1f1f1f;
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    position:relative;
+}
+
+.modal img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:25px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🌸 Anime Character Showcase 🌸</h1>
+
+<div class="container">
+
+<div class="card" onclick="openModal(0)">
+<img src="naruto.jpg">
+<div class="card-content">
+<h2>Naruto Uzumaki</h2>
+<p>Hidden Leaf Ninja</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal(1)">
+<img src="gojo.jpg">
+<div class="card-content">
+<h2>Gojo Satoru</h2>
+<p>Jujutsu Sorcerer</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal(2)">
+<img src="endo.webp">
+<div class="card-content">
+<h2>Endo</h2>
+<p>Mysterious Anime Character</p>
+</div>
+</div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<img id="modal-img">
+<h2 id="modal-title"></h2>
+<p id="modal-desc"></p>
+</div>
+</div>
+
+<script>
+const characters = [
+{
+    name:"Naruto Uzumaki",
+    img:"naruto.jpg",
+    desc:"Naruto is a ninja who dreams of becoming Hokage."
+},
+{
+    name:"Gojo Satoru",
+    img:"gojo.jpg",
+    desc:"Gojo is the strongest Jujutsu Sorcerer."
+},
+{
+    name:"Endo",
+    img:"endo.webp",
+    desc:"Endo is a powerful and mysterious anime character."
+}
+];
+
+function openModal(index){
+    document.getElementById("modal").classList.add("active");
+    document.getElementById("modal-img").src = characters[index].img;
+    document.getElementById("modal-title").innerText = characters[index].name;
+    document.getElementById("modal-desc").innerText = characters[index].desc;
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("active");
+}
+
+window.onload = () =>{
+    const cards = document.querySelectorAll(".card");
+    cards.forEach((card,i)=>{
+        setTimeout(()=>{
+            card.style.opacity="1";
+            card.style.transform="translateY(0)";
+        }, i*200);
+    });
+}
+</script>
+
+</body>
+</html>
